@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voice Khata — Pitch Deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  :root {
+    --green: #174c3c;
+    --green-2: #246b53;
+    --ink: #18352c;
+    --muted: #6d7c74;
+    --cream: #f4f3ec;
+    --orange: #e9783e;
+    --line: #dce4da;
+  }
+  html, body { margin: 0; padding: 0; background: #d9ddd7; }
+  body { font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: var(--ink); }
+  .slide {
+    position: relative;
+    width: 13.333in;
+    height: 7.5in;
+    overflow: hidden;
+    padding: .62in .68in .58in;
+    background: var(--cream);
+    break-after: page;
+    page-break-after: always;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .slide::before {
+    content: "";
+    position: absolute;
+    width: 5in;
+    height: 5in;
+    right: -2.4in;
+    top: -2.7in;
+    border-radius: 50%;
+    background: #e4ece2;
+  }
+  .brand { display: flex; align-items: center; gap: .12in; font-size: 15px; font-weight: 800; letter-spacing: -.3px; }
+  .brand-mark { display: grid; place-items: center; width: .38in; height: .38in; border-radius: .11in; color: white; background: var(--green); }
+  .brand-mark svg { width: .23in; height: .23in; }
+  .eyebrow { margin-bottom: .1in; color: var(--green-2); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-size: 38px; line-height: 1.08; letter-spacing: -1.4px; }
+  h3 { font-size: 20px; letter-spacing: -.4px; }
+  .lead { color: var(--muted); font-size: 17px; line-height: 1.5; }
+  .footer {
+    position: absolute;
+    left: .68in;
+    right: .68in;
+    bottom: .25in;
+    display: flex;
+    justify-content: space-between;
+    color: #7b8980;
+    font-size: 10px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .35in; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .22in; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: .18in; }
+  .card { padding: .25in; border: 1px solid var(--line); border-radius: .18in; background: #ffffffd9; }
+  .card p { margin-top: .09in; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .number { display: grid; place-items: center; width: .42in; height: .42in; margin-bottom: .16in; border-radius: .12in; color: white; background: var(--green); font-size: 16px; font-weight: 800; }
+  .pill { display: inline-flex; align-items: center; gap: .07in; padding: .08in .14in; border-radius: 99px; color: var(--green); background: #e3eee4; font-size: 11px; font-weight: 750; }
+
+  .cover { color: white; background: var(--green); }
+  .cover::before { width: 7in; height: 7in; right: -2in; top: -2.2in; background: #ffffff0b; }
+  .cover .brand-mark { color: var(--green); background: white; }
+  .cover .footer { color: #b9d0c1; }
+  .cover-layout { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; height: 5.55in; }
+  .cover h1 { margin: .12in 0 .16in; font-size: 78px; line-height: .95; letter-spacing: -4px; }
+  .cover .tagline { max-width: 6.2in; color: #dce9df; font-size: 24px; line-height: 1.35; }
+  .cover .theme { display: inline-block; margin-top: .32in; padding: .1in .16in; border: 1px solid #ffffff38; border-radius: 99px; color: #dce9df; font-size: 12px; }
+  .cover-visual { position: relative; display: grid; place-items: center; height: 4.7in; }
+  .voice-ring { display: grid; place-items: center; width: 2.45in; height: 2.45in; border: 1px solid #ffffff35; border-radius: 50%; background: #ffffff0b; }
+  .voice-ring::before { content: ""; position: absolute; width: 3.15in; height: 3.15in; border: 1px dashed #ffffff25; border-radius: 50%; }
+  .mic-core { display: grid; place-items: center; width: 1.42in; height: 1.42in; border-radius: 50%; color: white; background: var(--orange); box-shadow: 0 20px 50px #00000025; }
+  .mic-core svg { width: .62in; height: .62in; }
+  .speech-bubble { position: absolute; right: -.05in; bottom: .5in; width: 3.35in; padding: .18in .2in; border-radius: .16in; color: var(--ink); background: white; box-shadow: 0 16px 35px #00000020; font-size: 14px; line-height: 1.45; }
+  .speech-bubble strong { display: block; margin-bottom: .04in; color: var(--green); font-size: 12px; }
+
+  .problem-statement { padding: .34in; border-radius: .22in; color: white; background: var(--green); }
+  .problem-statement h2 { font-size: 43px; }
+  .problem-statement p { margin-top: .22in; color: #d8e7dc; font-size: 18px; line-height: 1.5; }
+  .problem-list { display: flex; flex-direction: column; gap: .16in; }
+  .problem-item { display: flex; gap: .16in; padding: .2in; border: 1px solid var(--line); border-radius: .16in; background: #fff; }
+  .problem-item .number { flex: 0 0 auto; margin: 0; }
+  .problem-item p { margin-top: .05in; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+  .user-card { min-height: 2.28in; padding: .23in; border: 1px solid var(--line); border-radius: .18in; background: #fff; }
+  .user-card .symbol { display: grid; place-items: center; width: .55in; height: .55in; margin-bottom: .18in; border-radius: .15in; color: var(--green); background: #e8f1e8; font-size: 22px; font-weight: 800; }
+  .user-card p { margin-top: .08in; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .needs { display: flex; flex-wrap: wrap; gap: .09in; margin-top: .3in; }
+  .needs span { padding: .09in .14in; border: 1px solid #cdddcf; border-radius: 99px; color: var(--green); background: #eef5ed; font-size: 12px; font-weight: 700; }
+
+  .solution-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: .45in; align-items: center; }
+  .phone { width: 3.35in; height: 5.35in; margin: auto; padding: .16in; border: 5px solid #18352c; border-radius: .38in; background: #f6f7f1; box-shadow: 0 20px 45px #18352c20; }
+  .phone-top { display: flex; justify-content: space-between; padding: .06in .08in .12in; font-size: 10px; font-weight: 800; }
+  .phone-summary { display: grid; grid-template-columns: 1fr 1fr; gap: .08in; }
+  .phone-stat { padding: .11in; border-radius: .1in; background: white; }
+  .phone-stat span { display: block; color: var(--muted); font-size: 8px; }
+  .phone-stat strong { display: block; margin-top: .03in; font-size: 16px; }
+  .phone-mic { display: grid; place-items: center; width: 1.05in; height: 1.05in; margin: .27in auto .18in; border-radius: 50%; color: white; background: var(--orange); box-shadow: 0 10px 24px #e9783e35; }
+  .phone-mic svg { width: .43in; height: .43in; }
+  .phone-confirm { padding: .14in; border: 1px solid #cdddcf; border-radius: .13in; background: white; }
+  .phone-confirm small { color: var(--green-2); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .phone-confirm strong { display: block; margin: .05in 0; font-size: 15px; }
+  .phone-confirm p { color: var(--muted); font-size: 9px; }
+  .phone-button { margin-top: .11in; padding: .08in; border-radius: .08in; color: white; background: var(--green); text-align: center; font-size: 9px; font-weight: 800; }
+  .actions { display: flex; flex-direction: column; gap: .13in; }
+  .action { display: flex; align-items: center; gap: .15in; padding: .16in .18in; border: 1px solid var(--line); border-radius: .14in; background: #fff; }
+  .action .number { flex: 0 0 auto; margin: 0; }
+  .action p { margin-top: .03in; color: var(--muted); font-size: 12px; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: .12in; align-items: stretch; margin-top: .42in; }
+  .flow-step { position: relative; min-height: 1.55in; padding: .19in .15in; border: 1px solid var(--line); border-radius: .15in; background: #fff; }
+  .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -.13in; top: .62in; z-index: 2; color: var(--orange); font-size: 22px; font-weight: 800; }
+  .flow-step .number { width: .34in; height: .34in; margin-bottom: .12in; font-size: 13px; }
+  .flow-step p { margin-top: .06in; color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .local-banner { display: flex; align-items: center; justify-content: space-between; gap: .2in; margin-top: .35in; padding: .22in .26in; border-radius: .16in; color: white; background: var(--green); }
+  .local-banner strong { font-size: 19px; }
+  .local-banner span { color: #d6e6db; font-size: 13px; }
+
+  .dependency { min-height: 3.55in; padding: .27in; border: 1px solid var(--line); border-radius: .19in; background: #fff; }
+  .dependency h3 { margin-bottom: .18in; }
+  .check-list { display: flex; flex-direction: column; gap: .14in; }
+  .check-item { display: flex; gap: .11in; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .check-item::before { content: "✓"; color: var(--green-2); font-weight: 900; }
+  .honest { margin-top: .24in; padding: .18in; border-radius: .13in; color: #725a31; background: #fff4dc; font-size: 13px; line-height: 1.45; }
+
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: .18in; margin-top: .55in; }
+  .timeline::before { content: ""; position: absolute; top: .24in; left: .6in; right: .6in; height: 2px; background: #c9d9ca; }
+  .phase { position: relative; padding-top: .68in; }
+  .phase::before { content: ""; position: absolute; top: .1in; left: .18in; width: .3in; height: .3in; border: 5px solid var(--cream); border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px #e9783e55; }
+  .phase h3 { font-size: 18px; }
+  .phase p { margin-top: .09in; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .pilot { margin-top: .38in; padding: .22in .25in; border-radius: .16in; color: white; background: var(--green); }
+  .pilot strong { font-size: 20px; }
+  .pilot p { margin-top: .06in; color: #d8e7dc; font-size: 14px; }
+
+  .impact { color: white; background: var(--green); }
+  .impact::before { background: #ffffff0b; }
+  .impact .eyebrow { color: #a9c8b3; }
+  .impact h2 { max-width: 8.7in; font-size: 49px; }
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2in; margin-top: .42in; }
+  .impact-card { padding: .24in; border: 1px solid #ffffff25; border-radius: .17in; background: #ffffff0b; }
+  .impact-card h3 { color: white; }
+  .impact-card p { margin-top: .09in; color: #cfe0d4; font-size: 14px; line-height: 1.45; }
+  .ask { display: flex; align-items: center; justify-content: space-between; gap: .3in; margin-top: .4in; padding: .25in .28in; border-radius: .17in; color: var(--ink); background: white; }
+  .ask strong { font-size: 21px; }
+  .ask p { margin-top: .05in; color: var(--muted); font-size: 14px; }
+  .ask .pill { flex: 0 0 auto; padding: .12in .18in; font-size: 12px; }
+  .impact .footer { color: #b9d0c1; }
+
+  @media screen {
+    .slide { margin: 20px auto; box-shadow: 0 10px 35px #18352c20; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10M9 21v-7h6v7"/></svg></span>Voice Khata</div>
+  <div class="cover-layout">
+    <div>
+      <div class="eyebrow" style="color:#a9c8b3">Livelihoods and Small Business</div>
+      <h1>Voice<br/>Khata</h1>
+      <p class="tagline">A shopkeeper speaks. The ledger writes itself.</p>
+      <div class="theme">Hindi-first · Hinglish-friendly · Zero paid API keys</div>
+    </div>
+    <div class="cover-visual">
+      <div class="voice-ring"><div class="mic-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></div></div>
+      <div class="speech-bubble"><strong>Voice Khata</strong>“Ramesh ka 200 rupaye baaki hai.”</div>
+    </div>
+  </div>
+  <div class="footer"><span>Voice-first ledger for Indian small shops</span><span>01 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div class="grid-2" style="margin-top:.42in; align-items:stretch;">
+    <div class="problem-statement">
+      <div class="eyebrow" style="color:#a9c8b3">The problem</div>
+      <h2>Paper notebooks cannot remember who still owes money.</h2>
+      <p>Small shopkeepers track daily sales and udhaar in notebooks or in memory. Entries get missed, balances are disputed, and typing-heavy apps do not fit how they already work.</p>
+    </div>
+    <div class="problem-list">
+      <div class="problem-item"><span class="number">1</span><div><h3>Forgotten udhaar</h3><p>Credit given during a busy sale is easy to miss or difficult to reconstruct later.</p></div></div>
+      <div class="problem-item"><span class="number">2</span><div><h3>Disputes and weak records</h3><p>Without a clear history, shopkeepers struggle to prove what was given and repaid.</p></div></div>
+      <div class="problem-item"><span class="number">3</span><div><h3>Typing is a barrier</h3><p>Keyboards, English, and long forms slow down owners who are comfortable speaking naturally.</p></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Problem and users</span><span>02 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div style="margin-top:.38in;">
+    <div class="eyebrow">Who it is for</div>
+    <h2>Built around the way small shops already talk.</h2>
+    <p class="lead" style="margin-top:.12in; max-width:9.5in;">Owners who know their customers, prices, and daily routines by heart — but do not want to stop serving a customer to fill a form.</p>
+  </div>
+  <div class="grid-4" style="margin-top:.32in;">
+    <div class="user-card"><div class="symbol">K</div><h3>Kirana stores</h3><p>Daily groceries, loose items, and regular credit customers.</p></div>
+    <div class="user-card"><div class="symbol">V</div><h3>Vegetable sellers</h3><p>Fast, quantity-heavy sales with changing prices.</p></div>
+    <div class="user-card"><div class="symbol">T</div><h3>Tailors</h3><p>Order payments, advances, and outstanding balances.</p></div>
+    <div class="user-card"><div class="symbol">C</div><h3>Tea stalls</h3><p>High-frequency sales and familiar customers on credit.</p></div>
+  </div>
+  <div class="needs"><span>Hindi-first</span><span>Android phone</span><span>Low typing comfort</span><span>Limited data</span><span>Simple daily workflow</span></div>
+  <div class="footer"><span>Target users</span><span>03 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div class="solution-layout" style="margin-top:.3in;">
+    <div class="phone">
+      <div class="phone-top"><span>Voice Khata</span><span>हिंदी</span></div>
+      <div class="phone-summary"><div class="phone-stat"><span>Aaj ki bikri</span><strong>₹800</strong></div><div class="phone-stat"><span>Udhaar diya</span><strong>₹500</strong></div></div>
+      <div class="phone-mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></div>
+      <div class="phone-confirm"><small>Confirm entry</small><strong>Ramesh ko udhaar</strong><p>₹500 · 92% match</p><div class="phone-button">Save</div></div>
+    </div>
+    <div>
+      <div class="eyebrow">The solution</div>
+      <h2>Speak naturally.<br/>Confirm once.<br/>Keep the record.</h2>
+      <div class="actions" style="margin-top:.28in;">
+        <div class="action"><span class="number">1</span><div><h3>Record</h3><p>Sale, udhaar, payment, or shop expense.</p></div></div>
+        <div class="action"><span class="number">2</span><div><h3>Ask</h3><p>“Ramesh ka kitna baaki hai?” gets a spoken answer.</p></div></div>
+        <div class="action"><span class="number">3</span><div><h3>Review</h3><p>Today’s totals, recent entries, and customer history.</p></div></div>
+        <div class="action"><span class="number">4</span><div><h3>Undo</h3><p>Mistakes can be removed without losing the rest of the ledger.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Product and core workflow</span><span>04 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div style="margin-top:.4in;">
+    <div class="eyebrow">How it works</div>
+    <h2>Voice in. Structured ledger out.</h2>
+    <p class="lead" style="margin-top:.12in;">A single local service handles recognition handoff, parsing, storage, and the web interface.</p>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><span class="number">1</span><h3>Speak</h3><p>Web Speech API captures Hindi, Hinglish, or English.</p></div>
+    <div class="flow-step"><span class="number">2</span><h3>Normalize</h3><p>Digits, Devanagari, and Hindi number words become structured values.</p></div>
+    <div class="flow-step"><span class="number">3</span><h3>Parse</h3><p>Rule-based intent, customer, item, quantity, and amount extraction.</p></div>
+    <div class="flow-step"><span class="number">4</span><h3>Confirm</h3><p>The shopkeeper reviews or edits before saving.</p></div>
+    <div class="flow-step"><span class="number">5</span><h3>Answer</h3><p>SQLite updates balances and the app speaks the result.</p></div>
+  </div>
+  <div class="local-banner"><div><strong>No paid API key. No database server.</strong><br/><span>Built-in parser + SQLite keep the core product simple and runnable.</span></div><span class="pill" style="color:white;background:#ffffff18;">Local-first</span></div>
+  <div class="footer"><span>Architecture</span><span>05 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div style="margin-top:.4in;">
+    <div class="eyebrow">Dependencies and constraints</div>
+    <h2>Honest about what the product needs.</h2>
+  </div>
+  <div class="grid-2" style="margin-top:.34in;">
+    <div class="dependency">
+      <h3>What it depends on</h3>
+      <div class="check-list">
+        <div class="check-item">Chrome or Edge for browser speech recognition</div>
+        <div class="check-item">A smartphone or computer with a microphone</div>
+        <div class="check-item">Internet access for browser speech recognition</div>
+        <div class="check-item">HTTPS or localhost for microphone permission</div>
+        <div class="check-item">Node.js 20+ or Docker for self-hosting</div>
+      </div>
+    </div>
+    <div class="dependency">
+      <h3>What it does not require</h3>
+      <div class="check-list">
+        <div class="check-item">No paid AI account or API key</div>
+        <div class="check-item">No external database service</div>
+        <div class="check-item">No account creation for the shopkeeper</div>
+        <div class="check-item">No keyboard-only workflow</div>
+        <div class="check-item">No cloud sync to start using the ledger</div>
+      </div>
+      <div class="honest"><strong>Known limitation:</strong> recognition accuracy varies by accent, microphone, and network. The typed fallback and editable confirmation protect against mistakes.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Dependencies</span><span>06 / 08</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div style="margin-top:.4in;">
+    <div class="eyebrow">Launch plan</div>
+    <h2>Start local. Learn from real shop language.</h2>
+    <p class="lead" style="margin-top:.12in;">A focused pilot is more valuable than a broad launch before the parser hears real customers.</p>
+  </div>
+  <div class="timeline">
+    <div class="phase"><h3>1. Pilot</h3><p>Work with 10 shops in one local area across groceries, produce, tailoring, and tea.</p></div>
+    <div class="phase"><h3>2. Listen</h3><p>Collect common phrases, misheard names, quantities, and credit/payment patterns.</p></div>
+    <div class="phase"><h3>3. Improve</h3><p>Expand rules, add regional language support, and strengthen fuzzy name matching.</p></div>
+    <div class="phase"><h3>4. Expand</h3><p>Add offline speech, reminders, reports, inventory prompts, and secure multi-shop sync.</p></div>
+  </div>
+  <div class="pilot"><strong>Pilot success signal</strong><p>Shopkeepers can complete a sale, record udhaar, take a payment, and check a balance without typing.</p></div>
+  <div class="footer"><span>Launch plan</span><span>07 / 08</span></div>
+</section>
+
+<section class="slide impact">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18l-2-7H5l-2 7Z"/><path d="M5 10v11h14V10"/></svg></span>Voice Khata</div>
+  <div style="margin-top:.55in;">
+    <div class="eyebrow">Impact and ask</div>
+    <h2>Make the everyday business of small shops easier to remember, prove, and grow.</h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card"><h3>Clearer credit</h3><p>Customers and shopkeepers share a visible record of what was given and repaid.</p></div>
+    <div class="impact-card"><h3>Less friction</h3><p>Owners can update the ledger while their hands and attention stay on the shop.</p></div>
+    <div class="impact-card"><h3>Better records</h3><p>Consistent histories can support future loan applications and business planning.</p></div>
+  </div>
+  <div class="ask"><div><strong>We are looking for pilot shops and feedback.</strong><p>Help us learn which phrases, languages, and workflows matter most.</p></div><span class="pill">Voice Khata</span></div>
+  <div class="footer"><span>Impact and next step</span><span>08 / 08</span></div>
+</section>
+
+</body>
+</html>
